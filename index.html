@@ -377,6 +377,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
           <option>Belum tahu, mau konsultasi dulu</option>
         </select>
       </label>
+      <label>Budget iklan per bulan
+        <select id="f-budget" name="budget">
+          <option>Di bawah Rp3 juta</option>
+          <option>Rp3 – 5 juta</option>
+          <option>Rp5 – 10 juta</option>
+          <option>Rp10 – 25 juta</option>
+          <option>Di atas Rp25 juta</option>
+          <option>Belum tahu / belum pernah iklan</option>
+        </select>
+      </label>
       <label>Ceritakan singkat (opsional)<textarea id="f-cerita" name="cerita" placeholder="Jualan apa, sudah pernah iklan atau belum, targetnya apa"></textarea></label>
       <p class="err" id="f-err" aria-live="polite"></p>
       <button class="btn wa" type="submit"><svg><use href="#wa"/></svg>Kirim via WhatsApp</button>
@@ -406,11 +416,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
   form.addEventListener('submit', e => {
     e.preventDefault();
     const v = id => document.getElementById(id).value.trim();
-    const nama = v('f-nama'), bisnis = v('f-bisnis'), butuh = v('f-butuh'), cerita = v('f-cerita');
+    const nama = v('f-nama'), bisnis = v('f-bisnis'), butuh = v('f-butuh'), budget = v('f-budget'), cerita = v('f-cerita');
     const err = document.getElementById('f-err');
     if (!nama || !bisnis) { err.textContent = 'Nama dan nama bisnis wajib diisi ya.'; return; }
     err.textContent = '';
-    let msg = 'Halo Mas Fahmi, saya ' + nama + ' dari ' + bisnis + '.\nKebutuhan: ' + butuh + '.';
+    let msg = 'Halo Mas Fahmi, saya ' + nama + ' dari ' + bisnis + '.\nKebutuhan: ' + butuh + '.\nBudget iklan/bulan: ' + budget + '.';
     if (cerita) msg += '\n\n' + cerita;
     const waBtn = document.getElementById('wa-form');
     waBtn.setAttribute('data-message', msg);
